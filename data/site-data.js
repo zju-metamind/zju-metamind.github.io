@@ -233,11 +233,11 @@ window.LAB_DATA = {
         links: [{ label: "蚂蚁集团", url: "https://www.antgroup.com/" }]
       },
       {
-        name: "蚂蚁支付宝",
-        logo: "assets/logos/alipay.svg",
+        name: "蚂蚁灵光",
+        logo: "assets/logos/lingguang.jpg",
         description:
-          "支付宝连接支付与数字生活服务。用户常常只用一句话描述目标，智能体需要判断还缺哪些信息、何时向用户确认，以及怎样把需求转化为可执行的步骤。",
-        links: [{ label: "支付宝", url: "https://www.alipay.com/" }]
+          "灵光是蚂蚁集团推出的个人智能助理应用，面向复杂任务规划与持续跟进。用户常常只用一句话描述目标，智能体需要判断还缺哪些信息、何时向用户确认，以及怎样把需求转化为可执行的步骤。",
+        links: [{ label: "蚂蚁灵光", url: "https://www.lingguang.com/" }]
       },
       {
         name: "华为",

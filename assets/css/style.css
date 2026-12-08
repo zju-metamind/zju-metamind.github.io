@@ -501,6 +501,7 @@ p:last-child {
 .partner-logo {
   width: 26px;
   height: 26px;
+  border-radius: 5px;
   object-fit: contain;
   flex-shrink: 0;
 }
