@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="浙江大学 MetaMind 课题组（MetaMind Lab, Zhejiang University）：研究智能体、递归自我改进、数据合成与评测、世界模型及 AI for Science。" />
+  <title>浙江大学 MetaMind 课题组 | MetaMind Lab</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" id="brand-link" aria-label="返回首页">
+        <img src="assets/logos/zju.svg" alt="浙江大学校徽" class="brand-logo" />
+        <span class="brand-name">MetaMind</span>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-affil">浙江大学</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="切换导航菜单"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="#home" class="nav-link" data-route="home">概览</a>
+        <a href="#research" class="nav-link" data-route="research">研究</a>
+        <a href="#people" class="nav-link" data-route="people">团队与合作</a>
+        <a href="#publications" class="nav-link" data-route="publications">论文</a>
+        <a href="#news" class="nav-link" data-route="news">动态</a>
+        <a href="#resources" class="nav-link" data-route="resources">开源</a>
+        <a href="#join" class="nav-link" data-route="join">联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="container main-content" tabindex="-1">
+    <noscript>
+      <div class="plain-note">
+        <p>请启用 JavaScript 以浏览浙江大学 MetaMind 课题组完整页面内容。</p>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner" id="footer-content"></div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/site-data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

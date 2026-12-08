@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140" role="img" aria-label="数据合成与可信评测示意图">
+  <rect x="0.5" y="0.5" width="319" height="139" rx="3" fill="#ffffff" stroke="#e6e6e1"/>
+  <g stroke="#141413" stroke-width="1.2" fill="none">
+    <rect x="34" y="30" width="22" height="22" rx="2" fill="#f8f8f6"/>
+    <rect x="34" y="60" width="22" height="22" rx="2" fill="#f8f8f6"/>
+    <rect x="34" y="90" width="22" height="22" rx="2" fill="#f8f8f6"/>
+  </g>
+  <path d="M56 41 H106 M56 71 H106 M56 101 H106" stroke="#d1d5db" stroke-width="1.2"/>
+  <circle cx="122" cy="71" r="14" fill="#003b7e"/>
+  <circle cx="122" cy="71" r="4" fill="#ffffff"/>
+  <path d="M136 71 L188 42 M136 71 L188 100 M188 42 L236 71 M188 100 L236 71 M188 42 L188 100" stroke="#141413" stroke-width="1.3"/>
+  <circle cx="188" cy="42" r="7" fill="#ffffff" stroke="#003b7e" stroke-width="1.5"/>
+  <circle cx="188" cy="100" r="7" fill="#ffffff" stroke="#003b7e" stroke-width="1.5"/>
+  <circle cx="236" cy="71" r="8" fill="#ffffff" stroke="#141413" stroke-width="1.5"/>
+  <line x1="244" y1="71" x2="274" y2="71" stroke="#003b7e" stroke-width="1.4"/>
+  <circle cx="282" cy="71" r="10" fill="#f8f8f6" stroke="#003b7e" stroke-width="1.4"/>
+  <path d="M277 71 L281 75 L288 67" fill="none" stroke="#003b7e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" role="img" aria-label="MetaMind 反馈学习与智能体研究示意图">
+  <rect width="440" height="340" fill="#ffffff"/>
+  <defs>
+    <pattern id="fineGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#f0f0ec" stroke-width="0.8"/>
+    </pattern>
+  </defs>
+  <rect x="28" y="24" width="384" height="292" fill="url(#fineGrid)"/>
+
+  <!-- 极细参考坐标与轨道 -->
+  <circle cx="220" cy="170" r="116" fill="none" stroke="#e6e6e1" stroke-width="1"/>
+  <circle cx="220" cy="170" r="78" fill="none" stroke="#d8d8d2" stroke-width="1" stroke-dasharray="3 4"/>
+  <line x1="60" y1="170" x2="380" y2="170" stroke="#e6e6e1" stroke-width="1"/>
+  <line x1="220" y1="36" x2="220" y2="304" stroke="#e6e6e1" stroke-width="1"/>
+
+  <!-- 反馈演化弧线 -->
+  <path d="M 220 54 A 116 116 0 0 1 334 152" fill="none" stroke="#003b7e" stroke-width="1.8"/>
+  <path d="M 326 216 A 116 116 0 0 1 138 252" fill="none" stroke="#141413" stroke-width="1.4"/>
+  <path d="M 106 188 A 116 116 0 0 1 198 56" fill="none" stroke="#003b7e" stroke-width="1.8"/>
+
+  <!-- 箭头 -->
+  <polygon points="335,156 329,147 338,146" fill="#003b7e"/>
+  <polygon points="134,249 144,248 140,256" fill="#141413"/>
+  <polygon points="202,55 193,53 196,62" fill="#003b7e"/>
+
+  <!-- 跨层连接线 -->
+  <g stroke="#9ca3af" stroke-width="1" fill="none">
+    <line x1="118" y1="112" x2="220" y2="170"/>
+    <line x1="322" y1="112" x2="220" y2="170"/>
+    <line x1="118" y1="228" x2="220" y2="170"/>
+    <line x1="322" y1="228" x2="220" y2="170"/>
+    <line x1="118" y1="112" x2="322" y2="112" stroke-dasharray="2 3"/>
+    <line x1="118" y1="228" x2="322" y2="228" stroke-dasharray="2 3"/>
+  </g>
+
+  <!-- 核心智能体反馈环 -->
+  <circle cx="220" cy="170" r="34" fill="#ffffff" stroke="#141413" stroke-width="1.4"/>
+  <circle cx="220" cy="170" r="22" fill="#f8f8f6" stroke="#003b7e" stroke-width="1.5"/>
+  <circle cx="220" cy="170" r="6" fill="#003b7e"/>
+
+  <!-- 外围四象限研究节点 -->
+  <g>
+    <circle cx="118" cy="112" r="14" fill="#ffffff" stroke="#141413" stroke-width="1.3"/>
+    <circle cx="118" cy="112" r="4" fill="#141413"/>
+
+    <circle cx="322" cy="112" r="14" fill="#ffffff" stroke="#003b7e" stroke-width="1.5"/>
+    <circle cx="322" cy="112" r="4.5" fill="#003b7e"/>
+
+    <circle cx="118" cy="228" r="14" fill="#ffffff" stroke="#003b7e" stroke-width="1.5"/>
+    <circle cx="118" cy="228" r="4.5" fill="#003b7e"/>
+
+    <circle cx="322" cy="228" r="14" fill="#ffffff" stroke="#141413" stroke-width="1.3"/>
+    <rect x="318.5" y="224.5" width="7" height="7" fill="#141413"/>
+  </g>
+
+  <!-- 轨道微节点 -->
+  <circle cx="220" cy="54" r="4.5" fill="#003b7e"/>
+  <circle cx="220" cy="286" r="4" fill="#ffffff" stroke="#141413" stroke-width="1.4"/>
+  <circle cx="104" cy="170" r="4" fill="#ffffff" stroke="#003b7e" stroke-width="1.4"/>
+  <circle cx="336" cy="170" r="4.5" fill="#141413"/>
+</svg>
