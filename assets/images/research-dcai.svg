@@ -1,18 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140" role="img" aria-label="数据合成与可信评测示意图">
-  <rect x="0.5" y="0.5" width="319" height="139" rx="3" fill="#ffffff" stroke="#e6e6e1"/>
-  <g stroke="#141413" stroke-width="1.2" fill="none">
-    <rect x="34" y="30" width="22" height="22" rx="2" fill="#f8f8f6"/>
-    <rect x="34" y="60" width="22" height="22" rx="2" fill="#f8f8f6"/>
-    <rect x="34" y="90" width="22" height="22" rx="2" fill="#f8f8f6"/>
-  </g>
-  <path d="M56 41 H106 M56 71 H106 M56 101 H106" stroke="#d1d5db" stroke-width="1.2"/>
-  <circle cx="122" cy="71" r="14" fill="#003b7e"/>
-  <circle cx="122" cy="71" r="4" fill="#ffffff"/>
-  <path d="M136 71 L188 42 M136 71 L188 100 M188 42 L236 71 M188 100 L236 71 M188 42 L188 100" stroke="#141413" stroke-width="1.3"/>
-  <circle cx="188" cy="42" r="7" fill="#ffffff" stroke="#003b7e" stroke-width="1.5"/>
-  <circle cx="188" cy="100" r="7" fill="#ffffff" stroke="#003b7e" stroke-width="1.5"/>
-  <circle cx="236" cy="71" r="8" fill="#ffffff" stroke="#141413" stroke-width="1.5"/>
-  <line x1="244" y1="71" x2="274" y2="71" stroke="#003b7e" stroke-width="1.4"/>
-  <circle cx="282" cy="71" r="10" fill="#f8f8f6" stroke="#003b7e" stroke-width="1.4"/>
-  <path d="M277 71 L281 75 L288 67" fill="none" stroke="#003b7e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 148" fill="none" role="img" aria-label="数据合成与可信评测示意图">
+  <defs>
+    <radialGradient id="dcTint" cx="55%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#003b7e" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#003b7e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="176" cy="74" rx="100" ry="56" fill="url(#dcTint)"/>
+
+  <!-- Unit inputs -->
+  <path d="M62 40 C82 40, 86 74, 108 74" stroke="#c5c5be" stroke-width="1.2"/>
+  <path d="M62 74 H108" stroke="#c5c5be" stroke-width="1.2"/>
+  <path d="M62 108 C82 108, 86 74, 108 74" stroke="#c5c5be" stroke-width="1.2"/>
+
+  <rect x="34" y="28" width="28" height="24" rx="6" fill="#ffffff" stroke="#d8d8d2" stroke-width="1.2"/>
+  <rect x="42" y="38" width="12" height="4" rx="2" fill="#003b7e"/>
+  <rect x="34" y="62" width="28" height="24" rx="6" fill="#ffffff" stroke="#d8d8d2" stroke-width="1.2"/>
+  <rect x="42" y="72" width="12" height="4" rx="2" fill="#18181b"/>
+  <rect x="34" y="96" width="28" height="24" rx="6" fill="#ffffff" stroke="#d8d8d2" stroke-width="1.2"/>
+  <rect x="42" y="106" width="12" height="4" rx="2" fill="#767670"/>
+
+  <!-- PRISM Causal graph -->
+  <path d="M124 74 L178 40 L226 74 L178 108 Z" fill="#ffffff" fill-opacity="0.7" stroke="#18181b" stroke-width="1.3"/>
+  <line x1="178" y1="40" x2="178" y2="108" stroke="#003b7e" stroke-width="1.3" stroke-dasharray="3 3"/>
+  <line x1="234" y1="74" x2="262" y2="74" stroke="#003b7e" stroke-width="1.5"/>
+
+  <circle cx="118" cy="74" r="14" fill="#003b7e"/>
+  <circle cx="118" cy="74" r="4" fill="#ffffff"/>
+
+  <circle cx="178" cy="40" r="7" fill="#ffffff" stroke="#003b7e" stroke-width="1.7"/>
+  <circle cx="178" cy="108" r="7" fill="#ffffff" stroke="#003b7e" stroke-width="1.7"/>
+  <circle cx="226" cy="74" r="8" fill="#ffffff" stroke="#18181b" stroke-width="1.6"/>
+
+  <!-- Verified output -->
+  <circle cx="274" cy="74" r="12" fill="#eef3f9" stroke="#003b7e" stroke-width="1.5"/>
+  <path d="M268.5 74 L272.5 78 L280 70" stroke="#003b7e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

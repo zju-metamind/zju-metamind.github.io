@@ -1,15 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 140" role="img" aria-label="世界模型与具身交互示意图">
-  <rect x="0.5" y="0.5" width="319" height="139" rx="3" fill="#ffffff" stroke="#e6e6e1"/>
-  <g stroke="#e6e6e1" stroke-width="1" fill="none">
-    <polygon points="160,96 244,68 160,40 76,68"/>
-    <line x1="118" y1="54" x2="202" y2="82"/>
-    <line x1="202" y1="54" x2="118" y2="82"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 148" fill="none" role="img" aria-label="世界模型与具身交互示意图">
+  <defs>
+    <radialGradient id="wmTint" cx="50%" cy="56%" r="48%">
+      <stop offset="0%" stop-color="#003b7e" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#003b7e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <ellipse cx="160" cy="84" rx="110" ry="50" fill="url(#wmTint)"/>
+
+  <!-- Spatial isometric grid -->
+  <g stroke="#deded8" stroke-width="1">
+    <polygon points="160,118 258,84 160,50 62,84" fill="#ffffff" fill-opacity="0.65"/>
+    <line x1="111" y1="67" x2="209" y2="101"/>
+    <line x1="209" y1="67" x2="111" y2="101"/>
   </g>
-  <polygon points="132,68 160,57 188,68 160,79" fill="#f8f8f6" stroke="#141413" stroke-width="1.2"/>
-  <polygon points="132,68 160,79 160,104 132,93" fill="#ffffff" stroke="#141413" stroke-width="1.2"/>
-  <polygon points="188,68 160,79 160,104 188,93" fill="#f8f8f6" stroke="#141413" stroke-width="1.2"/>
-  <path d="M72 44 C104 22, 138 26, 156 50" fill="none" stroke="#003b7e" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <path d="M192 64 C222 50, 248 56, 266 76" fill="none" stroke="#003b7e" stroke-width="1.5"/>
-  <circle cx="72" cy="44" r="5" fill="#003b7e"/>
-  <circle cx="266" cy="76" r="5" fill="#ffffff" stroke="#003b7e" stroke-width="1.6"/>
+
+  <!-- Isometric physical object -->
+  <polygon points="128,72 160,59 192,72 160,85" fill="#ffffff" stroke="#18181b" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="128,72 160,85 160,114 128,101" fill="#eef3f9" stroke="#18181b" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="192,72 160,85 160,114 192,101" fill="#f4f4f0" stroke="#18181b" stroke-width="1.3" stroke-linejoin="round"/>
+  <line x1="160" y1="59" x2="160" y2="85" stroke="#003b7e" stroke-width="1" stroke-dasharray="2 3" stroke-opacity="0.6"/>
+
+  <!-- Predicted vs Observed trajectories -->
+  <path d="M64 48 C98 22, 136 26, 155 54" stroke="#003b7e" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <path d="M194 70 C224 52, 250 58, 268 80" stroke="#003b7e" stroke-width="1.8" stroke-linecap="round"/>
+
+  <circle cx="64" cy="48" r="5" fill="#003b7e" stroke="#ffffff" stroke-width="1.8"/>
+  <circle cx="268" cy="80" r="5.5" fill="#ffffff" stroke="#003b7e" stroke-width="1.8"/>
+  <circle cx="268" cy="80" r="2" fill="#003b7e"/>
 </svg>

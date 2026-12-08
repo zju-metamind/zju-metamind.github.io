@@ -4,14 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="浙江大学 MetaMind 课题组（MetaMind Lab, Zhejiang University）：研究智能体、递归自我改进、数据合成与评测、世界模型及 AI for Science。" />
+  <meta name="theme-color" content="#ffffff" />
   <title>浙江大学 MetaMind 课题组 | MetaMind Lab</title>
+  <link rel="icon" href="assets/logos/zju.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
-  <header class="site-header">
+  <a class="skip-link" href="#app">跳到正文</a>
+
+  <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="#home" class="brand" id="brand-link" aria-label="返回首页">
-        <img src="assets/logos/zju.svg" alt="浙江大学校徽" class="brand-logo" />
+        <img src="assets/logos/zju.svg" alt="浙江大学校徽" class="brand-logo" width="26" height="26" />
         <span class="brand-name">MetaMind</span>
         <span class="brand-sep" aria-hidden="true">/</span>
         <span class="brand-affil">浙江大学</span>
@@ -53,6 +57,19 @@
   <footer class="site-footer">
     <div class="container footer-inner" id="footer-content"></div>
   </footer>
+
+  <button type="button" class="to-top" id="to-top" aria-label="回到顶部">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <figure class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="关闭大图">×</button>
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 

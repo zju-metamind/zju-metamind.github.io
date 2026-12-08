@@ -21,6 +21,7 @@ window.LAB_DATA = {
     github: "https://github.com/zju-metamind",
     schoolLogo: "assets/logos/zju.svg",
     heroImage: "assets/images/hero-visual.svg",
+    studentCount: "30+",
     updatedDate: "2026-12-08",
     copyrightYear: "2026"
   },
@@ -480,7 +481,8 @@ window.LAB_DATA = {
       url: "https://arxiv.org/abs/2608.15288",
       urlLabel: "预印本",
       topicId: "ai4science",
-      selected: true
+      selected: true,
+      figure: "assets/images/papers/pub-2027-d2r2.png"
     },
 
     // --- 2026 (26) ---
@@ -496,7 +498,8 @@ window.LAB_DATA = {
       authors: "Qiuyi Qi, Tian Liang, Jiamu Wang, Jinjian Zhang, Wei Zhou, Pengcheng Zhu, Linjian Mo, Ming Kong, Jie Liu, Qiang Zhu.",
       url: "https://aclanthology.org/2026.emnlp-main.461/",
       topicId: "agentic",
-      selected: true
+      selected: true,
+      figure: "assets/images/papers/pub-2026-metarag.png"
     },
     {
       id: "pub-2026-ask-wisely",
@@ -511,7 +514,8 @@ window.LAB_DATA = {
         "Rongyu Zhang, Mutian Bao, Jinjian Zhang, Yuetian Du, He Xu, Wei Zhou, Xiaojun Zhu, Ming Kong, Jie Liu, Linjian Mo, Qiang Zhu.",
       url: "https://aclanthology.org/2026.emnlp-main.1370/",
       topicId: "agentic",
-      selected: true
+      selected: true,
+      figure: "assets/images/papers/pub-2026-ask-wisely.png"
     },
     {
       id: "pub-2026-whatifbench",
@@ -528,7 +532,8 @@ window.LAB_DATA = {
       codeUrl: "https://github.com/zju-gt/WhatIfBench",
       datasetUrl: "https://huggingface.co/datasets/zju-gt/WhatIfBench",
       topicId: "dcai",
-      selected: true
+      selected: true,
+      figure: "assets/images/papers/pub-2026-whatifbench.png"
     },
     {
       id: "pub-2026-cast3d",
@@ -542,7 +547,8 @@ window.LAB_DATA = {
       authors: "Yukai Sun, Hao Qin, Ming Kong, Luyuan Chen, Zhijie Xu, Jinjian Zhang, Jie Liu, Feng Zhang, Qiang Zhu.",
       url: "https://doi.org/10.1007/978-3-032-37038-9_25",
       topicId: "world",
-      selected: true
+      selected: true,
+      figure: "assets/images/papers/pub-2026-cast3d.png"
     },
     {
       id: "pub-2026-dynamic-mas",
@@ -658,7 +664,8 @@ window.LAB_DATA = {
       authors: "Qiuyi Qi, Tian Liang, Mutian Bao, Jinjian Zhang, Dongnan Liu, Wei Zhou, Linjian Mo, Ming Kong, Jie Liu, Feng Zhang, Qiang Zhu.",
       url: "https://aclanthology.org/2026.acl-long.1308/",
       topicId: "rsi",
-      selected: true
+      selected: true,
+      figure: "assets/images/papers/pub-2026-stapo.png"
     },
     {
       id: "pub-2026-carl",
@@ -688,7 +695,8 @@ window.LAB_DATA = {
         "Jing Huang, Junhao Zhang, Xianzhou Zeng, Tian Liang, Jiamu Wang, Zhijie Xu, Ming Kong, Siye Chen, Yadong Li, Xingzhong Xu, Qiang Zhu.",
       url: "https://doi.org/10.1109/icme66108.2026.11792007",
       topicId: "rsi",
-      selected: true
+      selected: true,
+      figure: "assets/images/papers/pub-2026-icme-best.svg"
     },
     {
       id: "pub-2026-icme-video",
@@ -874,7 +882,8 @@ window.LAB_DATA = {
       authors: "Yichen Xu, Song Gao, Qunying Huang, Aslıgül Göçmen, Qiang Zhu, Feng Zhang.",
       url: "https://www.nature.com/articles/s41467-025-65373-z",
       topicId: "ai4science",
-      selected: true
+      selected: true,
+      figure: "assets/images/papers/pub-2025-nature-comm.png"
     },
     {
       id: "pub-2025-ml-skeleton",
