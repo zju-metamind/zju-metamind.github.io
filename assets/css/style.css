@@ -886,36 +886,322 @@ a:hover .arrow {
   max-width: 64ch;
 }
 
-/* Faculty */
+/* ==========================================================================
+   Team (ZJUNLP-inspired Clean Circular Portrait Layout)
+   ========================================================================== */
 
-.faculty-id {
+.faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 28px;
+  padding: 12px 0 36px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.faculty-item {
   display: flex;
-  gap: 14px;
-  align-items: flex-start;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 6px 8px;
 }
 
-.faculty-avatar {
-  width: 68px;
-  height: 68px;
-  border-radius: 10px;
-  object-fit: cover;
-  border: 1px solid var(--rule);
-  flex-shrink: 0;
-}
-
-.faculty-monogram {
-  width: 52px;
-  height: 52px;
-  border-radius: 10px;
+.avatar-circle {
+  border-radius: 50%;
+  overflow: hidden;
   display: grid;
   place-items: center;
-  flex-shrink: 0;
   background: var(--accent-soft);
-  border: 1px solid var(--accent-line);
   color: var(--accent);
   font-family: var(--font-serif);
-  font-size: 21px;
   font-weight: 700;
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--rule);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.25s var(--ease);
+}
+
+.avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.faculty-item:hover .avatar-circle,
+.member-item:hover .avatar-circle {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--accent-line), 0 10px 22px -12px rgba(0, 59, 126, 0.35);
+}
+
+.avatar-lg {
+  width: 124px;
+  height: 124px;
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+
+.avatar-md {
+  width: 92px;
+  height: 92px;
+  font-size: 28px;
+  margin-bottom: 11px;
+}
+
+.faculty-name {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.faculty-name a {
+  color: var(--ink);
+}
+
+.faculty-name a:hover {
+  color: var(--accent);
+}
+
+.faculty-en {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  margin-bottom: 8px;
+}
+
+.faculty-role {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+  margin-bottom: 6px;
+}
+
+.faculty-role .lead-role {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.faculty-brief {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  max-width: 28ch;
+  margin-bottom: 10px;
+}
+
+.faculty-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  font-size: 12.5px;
+}
+
+.student-group {
+  margin-top: 32px;
+}
+
+.student-group-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 22px;
+}
+
+.student-group-title small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  letter-spacing: 0.05em;
+}
+
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 28px 18px;
+}
+
+.member-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.member-name {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.member-cat {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* Alumni list */
+
+.alumni-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 36px;
+}
+
+.alumni-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+
+.alumni-name {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.alumni-dest {
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+}
+
+/* Open-source cards inside Publications */
+
+.oss-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.oss-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.oss-card:hover {
+  border-color: var(--accent-line);
+  background: var(--bg);
+}
+
+.oss-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.oss-card h3 {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.oss-card p {
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  flex: 1;
+  margin-bottom: 10px;
+}
+
+/* Admissions & Recruitment Grid on Contact page */
+
+.admit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admit-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--bg);
+  transition: border-color 0.2s var(--ease), box-shadow 0.24s var(--ease);
+}
+
+.admit-card:hover {
+  border-color: var(--accent-line);
+  box-shadow: 0 8px 24px -16px rgba(0, 59, 126, 0.24);
+}
+
+.admit-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  border-radius: 4px;
+  padding: 2px 8px;
+  margin-bottom: 10px;
+}
+
+.admit-card h3 {
+  font-size: 18.5px;
+  margin-bottom: 5px;
+}
+
+.admit-tracks {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.admit-card p {
+  font-size: 14px;
+  color: var(--ink-secondary);
+  flex: 1;
+  margin-bottom: 16px;
+}
+
+.admit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.admit-actions .btn-primary {
+  height: 34px;
+  padding: 0 15px;
+  font-size: 13px;
+}
+
+.code-filter-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.code-filter-toggle input {
+  accent-color: var(--accent);
+  cursor: pointer;
 }
 
 .faculty-role {
@@ -979,6 +1265,37 @@ a:hover .arrow {
   border-radius: 4px;
   object-fit: contain;
   flex-shrink: 0;
+}
+
+.partner-logo-wall {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px 48px;
+  padding: 16px 0 8px;
+}
+
+.partner-logo-wall-item {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.9;
+  transition: opacity 0.2s var(--ease), transform 0.22s var(--ease-out);
+}
+
+.partner-logo-wall-item:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.partner-logo-wall-item img {
+  height: 30px;
+  width: auto;
+  display: block;
+}
+
+.partner-logo-wall-item.is-wordmark img {
+  height: 23px;
 }
 
 .grant-row {
@@ -1756,9 +2073,22 @@ mark {
   .news-row,
   .split-2,
   .subtrack-list,
-  .filter-controls {
+  .filter-controls,
+  .oss-grid,
+  .admit-grid,
+  .alumni-grid {
     grid-template-columns: 1fr;
     gap: 14px;
+  }
+
+  .faculty-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .member-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 14px;
   }
 
   .pub-thumb {

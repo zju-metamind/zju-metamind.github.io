@@ -1,13 +1,13 @@
 /**
- * 浙江大学 MetaMind 课题组 — 精修学术视图渲染与交互逻辑
- * 保留纯白出版级学术排版骨架，融入细腻的检索、导航与引用交互体验
+ * 浙江大学 MetaMind 课题组 — v2.0 五栏学术架构渲染与交互逻辑
+ * 概览（含动态） · 研究 · 团队与合作（含照片与年级） · 论文（含主图与开源） · 联系（含硕博/博后招生）
  */
 (function () {
   "use strict";
 
   const DATA = window.LAB_DATA || {};
   const META = DATA.meta || {};
-  const VALID_ROUTES = ["home", "research", "people", "publications", "news", "resources", "join"];
+  const VALID_ROUTES = ["home", "research", "people", "publications", "join"];
   const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const NEWS_TABS = [
@@ -18,6 +18,22 @@
     { id: "recruit", label: "招聘" }
   ];
   const NEWS_TAG = { paper: "论文", award: "获奖", release: "开源", recruit: "招聘" };
+
+  const TEAM_TABS = [
+    { id: "all", label: "全部成员" },
+    { id: "绿队", label: "绿队" },
+    { id: "红队", label: "红队" },
+    { id: "蓝队", label: "蓝队" },
+    { id: "黄队", label: "黄队" },
+    { id: "橙队", label: "橙队" }
+  ];
+  const TEAM_CLASS = {
+    "绿队": "team-green",
+    "红队": "team-red",
+    "蓝队": "team-blue",
+    "黄队": "team-yellow",
+    "橙队": "team-orange"
+  };
 
   const PUB_ERA_TABS = [
     { id: "all", label: "全部论文" },
@@ -47,10 +63,14 @@
     query: "",
     era: "all",
     year: "all",
-    topic: "all"
+    topic: "all",
+    onlyCode: false
   };
 
   let newsCategoryState = "all";
+  let peopleTeamState = "all";
+
+  /* ------------------------------------------------------------------ utils */
 
   function escapeHtml(value) {
     if (value === null || value === undefined) return "";
@@ -167,10 +187,22 @@
     const rawHash = window.location.hash || "#home";
     const cleaned = rawHash.replace(/^#/, "");
     const parts = cleaned.split("?");
-    const route = VALID_ROUTES.indexOf(parts[0]) !== -1 ? parts[0] : "home";
+    let route = parts[0] || "home";
+    let anchor = "";
+    // Backwards compatibility for old #news and #resources links
+    if (route === "news") {
+      route = "home";
+      anchor = "home-news";
+    } else if (route === "resources") {
+      route = "publications";
+      anchor = "pub-opensource";
+    }
+    if (VALID_ROUTES.indexOf(route) === -1) route = "home";
     const params = new URLSearchParams(parts[1] || "");
-    return { route: route, params: params };
+    return { route: route, params: params, anchor: anchor };
   }
+
+  /* --------------------------------------------------------- shared blocks */
 
   function renderHeaderAndFooter() {
     const footerEl = document.getElementById("footer-content");
@@ -230,7 +262,7 @@
     );
   }
 
-  function renderPublicationRow(pub, query, showFigure) {
+  function renderPublicationRow(pub, query, showFigure, idPrefix) {
     const isHonor = pub.venueNote && /Best Paper|Award/i.test(pub.venueNote);
     const bib = buildBibtex(pub);
     const fullVenue = pub.venue + " (" + (pub.yearGroup || pub.year) + ")";
@@ -238,6 +270,7 @@
     const isTop = TOP_VENUE_RE.test(shortVenue);
     const titleHtml = highlight(escapeHtml(pub.title), query);
     const useFigure = Boolean(showFigure && pub.figure);
+    const bibId = (idPrefix || "bib-") + pub.id;
 
     const badgeHtml =
       '<span class="venue-badge' + (isTop ? " is-top" : "") + '" title="' + escapeHtml(fullVenue) + '">' + escapeHtml(shortVenue) + "</span>" +
@@ -267,10 +300,10 @@
       (!useFigure && pub.figure
         ? '<button type="button" class="op-link js-zoom-figure" data-src="' + escapeHtml(pub.figure) + '" data-caption="' + escapeHtml(pub.title + " (" + shortVenue + ")") + '">主图</button>'
         : "") +
-      '<button type="button" class="op-link js-toggle-bib" aria-expanded="false" aria-controls="bib-' + escapeHtml(pub.id) + '">BibTeX</button>' +
+      '<button type="button" class="op-link js-toggle-bib" aria-expanded="false" aria-controls="' + escapeHtml(bibId) + '">BibTeX</button>' +
       '<button type="button" class="op-link js-copy-bib" data-pub-id="' + escapeHtml(pub.id) + '">复制引用</button>' +
       "</div>" +
-      '<div class="bib-wrap" id="bib-' + escapeHtml(pub.id) + '"><div>' +
+      '<div class="bib-wrap" id="' + escapeHtml(bibId) + '"><div>' +
       '<div class="bib-panel"><pre>' + escapeHtml(bib) + '</pre><button type="button" class="op-link bib-copy js-copy-bib" data-pub-id="' + escapeHtml(pub.id) + '">复制</button></div>' +
       "</div></div>" +
       "</div>" +
@@ -315,70 +348,22 @@
     );
   }
 
-  function renderHome() {
-    const topics = (DATA.research && DATA.research.topics) || [];
-    const newsList = (DATA.news || []).slice(0, 5);
-    const pubs = (DATA.publications || []).filter(function (p) { return p.selected; });
-    const campusPartners = (DATA.people && DATA.people.campusPartners) || [];
-    const industryPartners = (DATA.people && DATA.people.industryPartners) || [];
+  /* --------------------------------------------------------------- 1. HOME */
 
+  function renderHome() {
+    const allNews = DATA.news || [];
     const paragraphsHtml = (META.paragraphs || [])
       .map(function (p) { return "<p>" + escapeHtml(p) + "</p>"; })
       .join("");
 
-    const researchRows = topics
-      .map(function (t) {
-        return (
-          '<article class="editorial-row">' +
-          "<div>" +
-          '<span class="row-code">' + escapeHtml(t.code) + "</span>" +
-          '<h3 class="row-title">' + escapeHtml(t.title) + "</h3>" +
-          '<span class="row-subtitle">' + escapeHtml(t.titleEn) + "</span>" +
-          (t.diagram
-            ? '<div class="topic-figure-wrap"><img class="topic-figure" src="' + escapeHtml(t.diagram) + '" alt="' + escapeHtml(t.title) + '示意图" loading="lazy" /></div>'
-            : "") +
-          "</div>" +
-          "<div>" +
-          '<p class="prose">' + escapeHtml(t.summary) + "</p>" +
-          (t.representativeWorks
-            ? renderLinkSet(t.representativeWorks)
-            : '<div class="inline-links"><a href="#research?topic=ai4science">生命科学 · 虚拟细胞 / 地球科学 · 海岸带数字孪生 <span class="arrow">→</span></a></div>') +
-          "</div>" +
-          "</article>"
-        );
-      })
-      .join("");
-
-    const campusListHtml = campusPartners
-      .map(function (cp) {
-        return (
-          '<div class="clean-item">' +
-          '<div class="partner-head">' +
-          (cp.logo ? '<img class="partner-logo" src="' + escapeHtml(cp.logo) + '" alt="" aria-hidden="true" loading="lazy" />' : "") +
-          "<h3>" + escapeHtml(cp.name) + "</h3>" +
-          "</div>" +
-          '<div class="meta-text" style="margin-bottom:6px;">' + escapeHtml(cp.lead) + "</div>" +
-          '<p class="prose">' + escapeHtml(cp.description) + "</p>" +
-          renderLinkSet(cp.links) +
-          "</div>"
-        );
-      })
-      .join("");
-
-    const industryListHtml = industryPartners
-      .map(function (ip) {
-        return (
-          '<div class="clean-item">' +
-          '<div class="partner-head">' +
-          (ip.logo ? '<img class="partner-logo" src="' + escapeHtml(ip.logo) + '" alt="' + escapeHtml(ip.name) + ' Logo" loading="lazy" />' : "") +
-          "<h3>" + escapeHtml(ip.name) + "</h3>" +
-          "</div>" +
-          '<p class="prose">' + escapeHtml(ip.description) + "</p>" +
-          renderLinkSet(ip.links) +
-          "</div>"
-        );
-      })
-      .join("");
+    const newsTabsHtml = NEWS_TABS.map(function (t) {
+      const n = t.id === "all" ? allNews.length : allNews.filter(function (x) { return x.category === t.id; }).length;
+      if (t.id !== "all" && !n) return "";
+      return (
+        '<button type="button" class="' + (newsCategoryState === t.id ? "active" : "") + '" data-news-cat="' + escapeHtml(t.id) + '">' +
+        escapeHtml(t.label) + '<span class="count">' + n + "</span></button>"
+      );
+    }).join("");
 
     return (
       '<section class="hero">' +
@@ -390,9 +375,10 @@
       '<p class="hero-thesis">' + escapeHtml(META.tagline) + "</p>" +
       '<div class="hero-body">' + paragraphsHtml + "</div>" +
       '<div class="hero-links">' +
-      '<a class="btn-primary" href="#research">探索研究方向 <span class="arrow">→</span></a>' +
-      '<a class="btn-link" href="#publications">论文目录 <span class="arrow">→</span></a>' +
+      '<a class="btn-primary" href="#research">研究方向 <span class="arrow">→</span></a>' +
       '<a class="btn-link" href="#people">团队与合作 <span class="arrow">→</span></a>' +
+      '<a class="btn-link" href="#publications">论文与开源 <span class="arrow">→</span></a>' +
+      '<a class="btn-link" href="#join">招生与联系 <span class="arrow">→</span></a>' +
       "</div>" +
       "</div>" +
       (META.heroImage
@@ -402,36 +388,15 @@
       "</section>" +
       renderMetricsBar() +
       renderVenueStrip("主要发表会议与期刊") +
-      '<section class="section">' +
-      '<div class="section-header">' +
-      '<div><h2 class="section-title">研究方向<span class="section-en">Research</span></h2></div>' +
-      '<a class="section-more" href="#research">研究详情 <span class="arrow">→</span></a>' +
-      "</div>" +
-      "<div>" + researchRows + "</div>" +
-      "</section>" +
-      '<section class="section">' +
+      '<section class="section" id="home-news">' +
       '<div class="section-header">' +
       '<div><h2 class="section-title">近期动态<span class="section-en">News</span></h2></div>' +
-      '<a class="section-more" href="#news">全部动态 <span class="arrow">→</span></a>' +
+      '<span class="meta-text">持续更新 · 最新进展与公告</span>' +
       "</div>" +
-      "<div>" + newsList.map(renderNewsRow).join("") + "</div>" +
-      "</section>" +
-      '<section class="section">' +
-      '<div class="section-header">' +
-      '<div><h2 class="section-title">近期代表性论文<span class="section-en">Selected Publications</span></h2></div>' +
-      '<a class="section-more" href="#publications">全部论文目录 <span class="arrow">→</span></a>' +
+      '<div class="news-toolbar">' +
+      '<div class="segmented" id="news-filter-tabs" role="tablist"><span class="seg-thumb" aria-hidden="true"></span>' + newsTabsHtml + "</div>" +
       "</div>" +
-      "<div>" + pubs.map(function (p) { return renderPublicationRow(p, "", true); }).join("") + "</div>" +
-      "</section>" +
-      '<section class="section">' +
-      '<div class="section-header">' +
-      '<div><h2 class="section-title">合作交流<span class="section-en">Collaborations</span></h2></div>' +
-      '<a class="section-more" href="#people">团队与合作 <span class="arrow">→</span></a>' +
-      "</div>" +
-      '<div class="split-2">' +
-      '<div><h3 class="section-subhead">校内合作团队<small>Campus</small></h3>' + campusListHtml + "</div>" +
-      '<div><h3 class="section-subhead">企业合作与交流<small>Industry</small></h3>' + industryListHtml + "</div>" +
-      "</div>" +
+      '<div id="news-results-container"></div>' +
       "</section>" +
       '<section class="section">' +
       '<div class="contact-bar">' +
@@ -440,12 +405,26 @@
       '<a href="mailto:' + escapeHtml(META.email) + '">' + escapeHtml(META.email) + "</a>" +
       '<button type="button" class="op-link js-copy-email">复制邮箱</button>' +
       '<a href="' + escapeHtml(META.piHomepage) + '"' + extAttrs(META.piHomepage) + ">朱强老师主页</a>" +
-      '<a href="#join">招聘与联系 <span class="arrow">→</span></a>' +
+      '<a href="#join">招生与招聘 <span class="arrow">→</span></a>' +
       "</div>" +
       "</div>" +
       "</section>"
     );
   }
+
+  function updateNewsResults() {
+    const container = document.getElementById("news-results-container");
+    if (!container) return;
+    const allNews = DATA.news || [];
+    const filtered = allNews.filter(function (n) {
+      return newsCategoryState === "all" || n.category === newsCategoryState;
+    });
+    container.innerHTML = filtered.length
+      ? filtered.map(renderNewsRow).join("")
+      : '<div class="plain-note">该分类下暂无动态。</div>';
+  }
+
+  /* ----------------------------------------------------------- 2. RESEARCH */
 
   function renderResearch() {
     const research = DATA.research || {};
@@ -527,10 +506,32 @@
     );
   }
 
+  /* ------------------------------------------------------------- 3. PEOPLE */
+
+  function renderCircleAvatar(person, sizeCls) {
+    if (person.avatar) {
+      return '<div class="avatar-circle ' + sizeCls + '"><img src="' + escapeHtml(person.avatar) + '" alt="' + escapeHtml(person.name) + '" /></div>';
+    }
+    return '<div class="avatar-circle ' + sizeCls + '" aria-hidden="true">' + escapeHtml((person.name || "?").charAt(0)) + "</div>";
+  }
+
+  function renderMemberItem(m) {
+    return (
+      '<div class="member-item">' +
+      renderCircleAvatar(m, "avatar-md") +
+      '<div class="member-name">' + escapeHtml(m.name) + "</div>" +
+      '<div class="member-cat">' + escapeHtml(m.grade || "") + "</div>" +
+      "</div>"
+    );
+  }
+
   function renderPeople() {
     const people = DATA.people || {};
     const faculty = people.faculty || [];
-    const students = people.students || [];
+    const phds = people.phdStudents || [];
+    const masters = people.masterStudents || [];
+    const interns = people.interns || [];
+    const alumni = people.alumni || [];
     const campusPartners = people.campusPartners || [];
     const industryPartners = people.industryPartners || [];
     const joint = people.jointHighlights || {};
@@ -538,49 +539,61 @@
     const facultyHtml = faculty
       .map(function (f) {
         const roleParts = String(f.role || "").split("｜");
-        const avatarHtml = f.avatar
-          ? '<img class="faculty-avatar" src="' + escapeHtml(f.avatar) + '" alt="' + escapeHtml(f.name) + '" loading="lazy" />'
-          : '<div class="faculty-monogram" aria-hidden="true">' + escapeHtml((f.name || "?").charAt(0)) + "</div>";
+        const primaryUrl = f.links && f.links[0] ? f.links[0].url : "";
+        const quickLinks = (f.links || []).slice(0, 2);
+        const nameHtml = primaryUrl
+          ? '<a href="' + escapeHtml(primaryUrl) + '"' + extAttrs(primaryUrl) + ">" + escapeHtml(f.name) + "</a>"
+          : escapeHtml(f.name);
         return (
-          '<article class="editorial-row">' +
-          "<div>" +
-          '<div class="faculty-id">' +
-          avatarHtml +
-          "<div>" +
-          '<h2 class="row-title">' + escapeHtml(f.name) + "</h2>" +
-          '<span class="row-subtitle">' + escapeHtml(f.nameEn) + "</span>" +
-          "</div>" +
-          "</div>" +
-          '<div class="faculty-role">' +
-          '<span class="lead-role">' + escapeHtml(roleParts[0]) + "</span>" +
+          '<article class="faculty-item">' +
+          renderCircleAvatar(f, "avatar-lg") +
+          '<h3 class="faculty-name">' + nameHtml + "</h3>" +
+          '<div class="faculty-en">' + escapeHtml(f.nameEn) + "</div>" +
+          '<div class="faculty-role"><span class="lead-role">' + escapeHtml(roleParts[0]) + "</span>" +
           (roleParts[1] ? "<br />" + escapeHtml(roleParts.slice(1).join(" · ")) : "") +
           "</div>" +
-          "</div>" +
-          "<div>" +
-          '<p class="prose">' + escapeHtml(f.bio) + "</p>" +
-          (f.projectsNote ? '<p class="topic-note">' + escapeHtml(f.projectsNote) + "</p>" : "") +
-          renderLinkSet(f.links) +
-          "</div>" +
+          (f.brief ? '<p class="faculty-brief">' + escapeHtml(f.brief) + "</p>" : "") +
+          (quickLinks.length
+            ? '<div class="faculty-links">' +
+              quickLinks
+                .map(function (lk) {
+                  return '<a href="' + escapeHtml(lk.url) + '"' + extAttrs(lk.url) + ">" + escapeHtml(lk.label) + "</a>";
+                })
+                .join("") +
+              "</div>"
+            : "") +
           "</article>"
         );
       })
       .join("");
 
-    const studentsSection = students.length
-      ? '<div class="split-2">' +
-        students
-          .map(function (s) {
-            return (
-              '<div class="clean-item">' +
-              "<strong>" + escapeHtml(s.name) + "</strong>" +
-              '<div class="meta-text">' + escapeHtml(s.role || "") + (s.year ? " · " + escapeHtml(s.year) : "") + "</div>" +
-              (s.topic ? '<p class="prose" style="margin-top:4px;">' + escapeHtml(s.topic) + "</p>" : "") +
-              "</div>"
-            );
-          })
-          .join("") +
-        "</div>"
-      : '<p class="prose">' + escapeHtml(people.teamSummary) + "</p>";
+    const studentGroups = [
+      { title: "博士生", en: "Ph.D. Students", items: phds },
+      { title: "硕士生", en: "Master's Students", items: masters },
+      { title: "科研实习生与成员", en: "Interns & Members", items: interns }
+    ].filter(function (g) { return g.items.length > 0; });
+
+    const studentsHtml = studentGroups
+      .map(function (g) {
+        return (
+          '<div class="student-group">' +
+          '<h3 class="student-group-title">' + escapeHtml(g.title) + "<small>" + escapeHtml(g.en) + " · " + g.items.length + "</small></h3>" +
+          '<div class="member-grid">' + g.items.map(renderMemberItem).join("") + "</div>" +
+          "</div>"
+        );
+      })
+      .join("");
+
+    const alumniHtml = alumni
+      .map(function (al) {
+        return (
+          '<div class="alumni-row">' +
+          '<span><span class="alumni-name">' + escapeHtml(al.name) + '</span> <span class="meta-text">· ' + escapeHtml(al.degree) + "</span></span>" +
+          '<span class="alumni-dest">' + escapeHtml(al.destination) + "</span>" +
+          "</div>"
+        );
+      })
+      .join("");
 
     const campusHtml = campusPartners
       .map(function (cp) {
@@ -600,16 +613,11 @@
 
     const industryHtml = industryPartners
       .map(function (ip) {
-        return (
-          '<article class="partner-card">' +
-          '<div class="partner-head">' +
-          (ip.logo ? '<img class="partner-logo" src="' + escapeHtml(ip.logo) + '" alt="' + escapeHtml(ip.name) + ' Logo" loading="lazy" />' : "") +
-          "<h3>" + escapeHtml(ip.name) + "</h3>" +
-          "</div>" +
-          '<p class="prose">' + escapeHtml(ip.description) + "</p>" +
-          renderLinkSet(ip.links) +
-          "</article>"
-        );
+        const cls = "partner-logo-wall-item" + (ip.wordmarkOnly ? " is-wordmark" : "");
+        const img = '<img src="' + escapeHtml(ip.logo) + '" alt="' + escapeHtml(ip.name) + '" />';
+        return ip.url
+          ? '<a class="' + cls + '" href="' + escapeHtml(ip.url) + '"' + extAttrs(ip.url) + ' aria-label="' + escapeHtml(ip.name) + '" title="' + escapeHtml(ip.name) + '">' + img + "</a>"
+          : '<span class="' + cls + '" title="' + escapeHtml(ip.name) + '">' + img + "</span>";
       })
       .join("");
 
@@ -618,30 +626,34 @@
       '<h1 class="page-title">团队与合作<span class="section-en">People &amp; Partners</span></h1>' +
       "</div>" +
       '<section class="section">' +
-      '<h2 class="section-subhead">团队教师<small>Faculty</small></h2>' +
-      "<div>" + facultyHtml + "</div>" +
+      '<div class="section-header">' +
+      '<div><h2 class="section-title">团队成员<span class="section-en">Team</span></h2></div>' +
+      '<span class="meta-text">指导教师 · 博士生 · 硕士生 · 实习生</span>' +
+      "</div>" +
+      '<div class="faculty-grid">' + facultyHtml + "</div>" +
+      studentsHtml +
       "</section>" +
       '<section class="section">' +
-      '<h2 class="section-subhead">团队成员<small>Members</small></h2>' +
-      studentsSection +
+      '<h2 class="section-subhead">毕业成员<small>Alumni · ' + alumni.length + "</small></h2>" +
+      '<div class="alumni-grid">' + alumniHtml + "</div>" +
       "</section>" +
       '<section class="section">' +
-      '<h2 class="section-subhead">校内合作团队<small>Campus Collaborations</small></h2>' +
+      '<h2 class="section-subhead">校内合作<small>Campus Collaborations</small></h2>' +
       '<div class="split-2">' + campusHtml + "</div>" +
       "</section>" +
       '<section class="section">' +
-      '<h2 class="section-subhead">企业合作与交流<small>Industry Partners</small></h2>' +
-      '<div class="split-2">' + industryHtml + "</div>" +
-      '<div class="plain-note" style="margin-top:20px;">' +
-      "<strong>校企合著成果：</strong>" + escapeHtml(joint.description) +
-      renderLinkSet(joint.links) +
-      "</div>" +
+      '<h2 class="section-subhead">合作企业<small>Industry Partners</small></h2>' +
+      '<div class="partner-logo-wall">' + industryHtml + "</div>" +
       "</section>"
     );
   }
 
+  /* ------------------------------------------------------- 4. PUBLICATIONS */
+
   function renderPublications() {
     const pubs = DATA.publications || [];
+    const selectedPubs = pubs.filter(function (p) { return p.selected; });
+    const resources = DATA.resources || [];
     const topics = (DATA.research && DATA.research.topics) || [];
 
     const years = Array.from(new Set(pubs.map(function (p) { return String(p.year); })))
@@ -671,17 +683,55 @@
       .concat(['<option value="other"' + (pubFilterState.topic === "other" ? " selected" : "") + ">其他 / 早期基础研究</option>"])
       .join("");
 
+    const ossHtml = resources
+      .map(function (r) {
+        const isTop = TOP_VENUE_RE.test(r.venue.replace(/^Findings of /, ""));
+        return (
+          '<article class="oss-card">' +
+          '<div class="oss-card-top">' +
+          '<span class="venue-badge' + (isTop ? " is-top" : "") + '">' + escapeHtml(r.venue) + "</span>" +
+          '<span class="meta-text">' + escapeHtml(r.kind) + "</span>" +
+          "</div>" +
+          "<h3>" + escapeHtml(r.name) + "</h3>" +
+          "<p>" + escapeHtml(r.description) + "</p>" +
+          renderLinkSet(r.links) +
+          "</article>"
+        );
+      })
+      .join("");
+
+    const hasActiveFilter = !!(pubFilterState.query || pubFilterState.era !== "all" || pubFilterState.year !== "all" || pubFilterState.topic !== "all" || pubFilterState.onlyCode);
+
     return (
       '<div class="page-header">' +
-      '<h1 class="page-title">论文目录<span class="section-en">Publications</span></h1>' +
+      '<h1 class="page-title">论文与开源<span class="section-en">Publications &amp; Open Source</span></h1>' +
       '<p class="page-lead">' + escapeHtml(DATA.publicationsNote) +
       ' <a href="' + escapeHtml(META.piHomepage || "#") + '"' + extAttrs(META.piHomepage) + '>朱强老师主页 <span class="arrow">→</span></a></p>' +
       "</div>" +
       renderVenueStrip("主要发表会议与期刊（点击可快速筛选）") +
+      '<section class="section" id="pub-opensource">' +
+      '<div class="section-header">' +
+      '<div><h2 class="section-title">开源代码与评测基准<span class="section-en">Open Source</span></h2></div>' +
+      (META.github ? '<a class="section-more" href="' + escapeHtml(META.github) + '"' + extAttrs(META.github) + '>GitHub 组织 <span class="arrow">→</span></a>' : "") +
+      "</div>" +
+      '<div class="oss-grid">' + ossHtml + "</div>" +
+      "</section>" +
+      '<section class="section" id="pub-selected"' + (hasActiveFilter ? " hidden" : "") + ">" +
+      '<div class="section-header">' +
+      '<div><h2 class="section-title">近期代表性论文<span class="section-en">Selected Publications</span></h2></div>' +
+      '<span class="meta-text">点击左侧主图可放大查看</span>' +
+      "</div>" +
+      "<div>" + selectedPubs.map(function (p) { return renderPublicationRow(p, "", true, "selbib-"); }).join("") + "</div>" +
+      "</section>" +
+      '<section class="section" id="pub-catalog">' +
+      '<div class="section-header">' +
+      '<div><h2 class="section-title">完整论文目录<span class="section-en">Full Catalog</span></h2></div>' +
+      '<span class="pub-count-label" id="pub-count-label" aria-live="polite"></span>' +
+      "</div>" +
       '<div class="pub-toolbar">' +
       '<div class="toolbar-top">' +
       '<div class="segmented" id="pub-era-tabs" role="tablist"><span class="seg-thumb" aria-hidden="true"></span>' + eraTabsHtml + "</div>" +
-      '<span class="pub-count-label" id="pub-count-label" aria-live="polite"></span>' +
+      '<label class="code-filter-toggle"><input type="checkbox" id="pub-code-only"' + (pubFilterState.onlyCode ? " checked" : "") + " />仅看含开源代码/数据集</label>" +
       "</div>" +
       '<div class="filter-controls">' +
       '<label class="search-field' + (pubFilterState.query ? " has-value" : "") + '" id="search-field">' +
@@ -694,7 +744,8 @@
       '<select id="pub-year-select" class="select" aria-label="按年份筛选">' + yearOptions + "</select>" +
       "</div>" +
       "</div>" +
-      '<div id="pub-results-container"></div>'
+      '<div id="pub-results-container"></div>' +
+      "</section>"
     );
   }
 
@@ -704,6 +755,7 @@
     if (pubFilterState.era !== "all") p.set("era", pubFilterState.era);
     if (pubFilterState.year !== "all") p.set("year", pubFilterState.year);
     if (pubFilterState.topic !== "all") p.set("topic", pubFilterState.topic);
+    if (pubFilterState.onlyCode) p.set("code", "1");
     const qs = p.toString();
     history.replaceState(null, "", "#publications" + (qs ? "?" + qs : ""));
   }
@@ -711,15 +763,19 @@
   function updatePublicationResults() {
     const container = document.getElementById("pub-results-container");
     const countEl = document.getElementById("pub-count-label");
+    const selectedEl = document.getElementById("pub-selected");
     if (!container) return;
 
     const pubs = DATA.publications || [];
     const q = pubFilterState.query.trim().toLowerCase();
+    const isFiltering = !!(q || pubFilterState.era !== "all" || pubFilterState.year !== "all" || pubFilterState.topic !== "all" || pubFilterState.onlyCode);
+    if (selectedEl) selectedEl.hidden = isFiltering;
 
     const filtered = pubs.filter(function (p) {
       if (pubFilterState.era !== "all" && p.era !== pubFilterState.era) return false;
       if (pubFilterState.year !== "all" && String(p.year) !== pubFilterState.year) return false;
       if (pubFilterState.topic !== "all" && p.topicId !== pubFilterState.topic) return false;
+      if (pubFilterState.onlyCode && !p.codeUrl && !p.datasetUrl) return false;
       if (q) {
         const hay = [p.title, p.authors, p.venue, p.venueShort, p.venueNote, p.yearGroup].join(" ").toLowerCase();
         if (hay.indexOf(q) === -1) return false;
@@ -759,82 +815,42 @@
         const grp = grouped[key];
         return (
           '<div class="pub-year-block">' +
-          '<h2 class="pub-year-heading"><span>' + escapeHtml(grp.heading) + "</span><small>" + grp.items.length + " 篇</small></h2>" +
-          grp.items.map(function (p) { return renderPublicationRow(p, pubFilterState.query); }).join("") +
+          '<h3 class="pub-year-heading"><span>' + escapeHtml(grp.heading) + "</span><small>" + grp.items.length + " 篇</small></h3>" +
+          grp.items.map(function (p) { return renderPublicationRow(p, pubFilterState.query, false, "bib-"); }).join("") +
           "</div>"
         );
       })
       .join("");
   }
 
-  function renderNews() {
-    const allNews = DATA.news || [];
-    const tabsHtml = NEWS_TABS.map(function (t) {
-      const n = t.id === "all" ? allNews.length : allNews.filter(function (x) { return x.category === t.id; }).length;
-      if (t.id !== "all" && !n) return "";
-      return (
-        '<button type="button" class="' + (newsCategoryState === t.id ? "active" : "") + '" data-news-cat="' + escapeHtml(t.id) + '">' +
-        escapeHtml(t.label) + '<span class="count">' + n + "</span></button>"
-      );
-    }).join("");
+  /* --------------------------------------------------------------- 5. JOIN */
 
-    return (
-      '<div class="page-header">' +
-      '<h1 class="page-title">新闻动态<span class="section-en">News</span></h1>' +
-      "</div>" +
-      '<div class="news-toolbar">' +
-      '<div class="segmented" id="news-filter-tabs" role="tablist"><span class="seg-thumb" aria-hidden="true"></span>' + tabsHtml + "</div>" +
-      "</div>" +
-      '<div id="news-results-container"></div>'
-    );
-  }
+  function renderJoin() {
+    const join = DATA.join || {};
+    const admissions = join.admissions || [];
+    const contacts = join.contacts || [];
 
-  function updateNewsResults() {
-    const container = document.getElementById("news-results-container");
-    if (!container) return;
-    const allNews = DATA.news || [];
-    const filtered = allNews.filter(function (n) {
-      return newsCategoryState === "all" || n.category === newsCategoryState;
-    });
-    container.innerHTML = filtered.length
-      ? filtered.map(renderNewsRow).join("")
-      : '<div class="plain-note">该分类下暂无动态。</div>';
-  }
-
-  function renderResources() {
-    const resources = DATA.resources || [];
-    const rows = resources
-      .map(function (r) {
-        const isTop = TOP_VENUE_RE.test(r.venue.replace(/^Findings of /, ""));
+    const admitCardsHtml = admissions
+      .map(function (ad) {
+        const actionsHtml = (ad.links || [])
+          .map(function (lk) {
+            if (lk.primary) {
+              return '<a class="btn-primary" href="' + escapeHtml(lk.url) + '"' + extAttrs(lk.url) + ">" + escapeHtml(lk.label) + ' <span class="arrow">→</span></a>';
+            }
+            return '<a class="btn-link" href="' + escapeHtml(lk.url) + '"' + extAttrs(lk.url) + ">" + escapeHtml(lk.label) + ' <span class="arrow">→</span></a>';
+          })
+          .join("");
         return (
-          '<article class="editorial-row">' +
-          "<div>" +
-          '<span class="venue-badge' + (isTop ? " is-top" : "") + '" style="margin-bottom:8px;">' + escapeHtml(r.venue) + "</span>" +
-          '<h2 class="row-title">' + escapeHtml(r.name) + "</h2>" +
-          '<span class="row-subtitle">' + escapeHtml(r.kind) + "</span>" +
-          "</div>" +
-          "<div>" +
-          '<p class="prose">' + escapeHtml(r.description) + "</p>" +
-          renderLinkSet(r.links) +
-          "</div>" +
+          '<article class="admit-card">' +
+          '<span class="admit-badge">' + escapeHtml(ad.badge) + "</span>" +
+          "<h3>" + escapeHtml(ad.title) + "</h3>" +
+          '<div class="admit-tracks">' + escapeHtml(ad.tracks) + "</div>" +
+          "<p>" + escapeHtml(ad.description) + "</p>" +
+          '<div class="admit-actions">' + actionsHtml + "</div>" +
           "</article>"
         );
       })
       .join("");
-
-    return (
-      '<div class="page-header">' +
-      '<h1 class="page-title">开源与评测资源<span class="section-en">Open Source</span></h1>' +
-      '<p class="page-lead">' + escapeHtml(DATA.resourcesNote) + "</p>" +
-      "</div>" +
-      "<div>" + rows + "</div>"
-    );
-  }
-
-  function renderJoin() {
-    const join = DATA.join || {};
-    const recruit = join.recruitNotice || {};
-    const contacts = join.contacts || [];
 
     const contactRows = contacts
       .map(function (c) {
@@ -851,26 +867,22 @@
 
     return (
       '<div class="page-header">' +
-      '<h1 class="page-title">联系我们<span class="section-en">Contact</span></h1>' +
+      '<h1 class="page-title">招生与联系<span class="section-en">Join &amp; Contact</span></h1>' +
       '<p class="page-lead">' + escapeHtml(join.intro) + "</p>" +
       "</div>" +
       '<section class="section">' +
-      '<h2 class="section-subhead">联系方式<small>Direct</small></h2>' +
-      "<div>" + contactRows + "</div>" +
+      '<h2 class="section-subhead">招生与招聘<small>Admissions &amp; Open Positions</small></h2>' +
+      '<div class="admit-grid">' + admitCardsHtml + "</div>" +
+      (join.applyTip ? '<div class="plain-note" style="margin-top:18px;"><strong>邮件申请建议：</strong>' + escapeHtml(join.applyTip) + "</div>" : "") +
       "</section>" +
       '<section class="section">' +
-      '<h2 class="section-subhead">招聘信息<small>Open Positions</small></h2>' +
-      '<div class="recruit-box">' +
-      '<div class="meta-text" style="margin-bottom:4px;">' + escapeHtml(recruit.date || "") + "</div>" +
-      '<h3 style="font-size:18px;margin-bottom:8px;">' + escapeHtml(recruit.title || "") + "</h3>" +
-      '<p class="prose" style="margin-bottom:14px;">' + escapeHtml(recruit.description || "") + "</p>" +
-      (recruit.url
-        ? '<a class="btn-primary" href="' + escapeHtml(recruit.url) + '"' + extAttrs(recruit.url) + '>查看浙江大学人才招聘系统公告 <span class="arrow">→</span></a>'
-        : "") +
-      "</div>" +
+      '<h2 class="section-subhead">直接联系方式<small>Direct Contact</small></h2>' +
+      "<div>" + contactRows + "</div>" +
       "</section>"
     );
   }
+
+  /* --------------------------------------------------- interactive helpers */
 
   function moveSegThumb(wrap, animate) {
     if (!wrap) return;
@@ -923,6 +935,27 @@
   }
 
   function bindDynamicEvents(route) {
+    if (route === "home") {
+      const tabsWrap = document.getElementById("news-filter-tabs");
+      if (tabsWrap) {
+        moveSegThumb(tabsWrap, false);
+        tabsWrap.addEventListener("click", function (e) {
+          const btn = e.target.closest("[data-news-cat]");
+          if (!btn) return;
+          newsCategoryState = btn.getAttribute("data-news-cat");
+          tabsWrap.querySelectorAll("button").forEach(function (el) {
+            el.classList.toggle("active", el === btn);
+          });
+          moveSegThumb(tabsWrap, true);
+          updateNewsResults();
+        });
+        const onResize = function () { moveSegThumb(tabsWrap, false); };
+        window.addEventListener("resize", onResize);
+        teardowns.push(function () { window.removeEventListener("resize", onResize); });
+      }
+      updateNewsResults();
+    }
+
     if (route === "research") {
       setupResearchScrollSpy();
     }
@@ -934,6 +967,7 @@
       const clearBtn = document.getElementById("search-clear");
       const topicSelect = document.getElementById("pub-topic-select");
       const yearSelect = document.getElementById("pub-year-select");
+      const codeOnlyEl = document.getElementById("pub-code-only");
       const resultsEl = document.getElementById("pub-results-container");
       let debounce = null;
 
@@ -997,6 +1031,12 @@
           refresh();
         });
       }
+      if (codeOnlyEl) {
+        codeOnlyEl.addEventListener("change", function (e) {
+          pubFilterState.onlyCode = e.target.checked;
+          refresh();
+        });
+      }
       if (resultsEl) {
         resultsEl.addEventListener("click", function (e) {
           if (!e.target.closest("#pub-reset")) return;
@@ -1004,32 +1044,12 @@
           pubFilterState.era = "all";
           pubFilterState.year = "all";
           pubFilterState.topic = "all";
+          pubFilterState.onlyCode = false;
           history.replaceState(null, "", "#publications");
           renderCurrentRoute();
         });
       }
       updatePublicationResults();
-    }
-
-    if (route === "news") {
-      const tabsWrap = document.getElementById("news-filter-tabs");
-      if (tabsWrap) {
-        moveSegThumb(tabsWrap, false);
-        tabsWrap.addEventListener("click", function (e) {
-          const btn = e.target.closest("[data-news-cat]");
-          if (!btn) return;
-          newsCategoryState = btn.getAttribute("data-news-cat");
-          tabsWrap.querySelectorAll("button").forEach(function (el) {
-            el.classList.toggle("active", el === btn);
-          });
-          moveSegThumb(tabsWrap, true);
-          updateNewsResults();
-        });
-        const onResize = function () { moveSegThumb(tabsWrap, false); };
-        window.addEventListener("resize", onResize);
-        teardowns.push(function () { window.removeEventListener("resize", onResize); });
-      }
-      updateNewsResults();
     }
   }
 
@@ -1046,6 +1066,7 @@
       pubFilterState.era = params.get("era") || "all";
       pubFilterState.year = params.get("year") || "all";
       pubFilterState.topic = params.get("topic") || "all";
+      pubFilterState.onlyCode = params.get("code") === "1";
     }
 
     const appEl = document.getElementById("app");
@@ -1056,8 +1077,6 @@
       research: renderResearch,
       people: renderPeople,
       publications: renderPublications,
-      news: renderNews,
-      resources: renderResources,
       join: renderJoin
     };
 
@@ -1079,16 +1098,33 @@
 
     bindDynamicEvents(route);
 
-    const topicTarget = route === "research" && params.get("topic")
-      ? document.getElementById("topic-" + params.get("topic"))
-      : null;
-    if (topicTarget) {
+    const scrollTargetId = parsed.anchor ||
+      (route === "research" && params.get("topic") ? "topic-" + params.get("topic") : "") ||
+      (route === "publications" && (pubFilterState.query || pubFilterState.topic !== "all" || pubFilterState.year !== "all") ? "pub-catalog" : "");
+    const scrollTarget = scrollTargetId ? document.getElementById(scrollTargetId) : null;
+    if (scrollTarget) {
       requestAnimationFrame(function () {
-        topicTarget.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
+        scrollTarget.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "start" });
       });
     } else {
       window.scrollTo({ top: 0, behavior: "auto" });
     }
+  }
+
+  function openLightbox(src, caption) {
+    const lb = document.getElementById("lightbox");
+    const img = document.getElementById("lightbox-img");
+    const cap = document.getElementById("lightbox-caption");
+    if (!lb || !img || !src) return;
+    img.src = src;
+    img.alt = caption || "";
+    if (cap) cap.textContent = caption || "";
+    lb.hidden = false;
+  }
+
+  function closeLightbox() {
+    const lb = document.getElementById("lightbox");
+    if (lb && !lb.hidden) lb.hidden = true;
   }
 
   function setupGlobalEvents() {
@@ -1177,9 +1213,7 @@
     }
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        closeLightbox();
-      }
+      if (e.key === "Escape") closeLightbox();
       if (e.key === "/" && !/input|textarea|select/i.test((document.activeElement || {}).tagName || "")) {
         const input = document.getElementById("pub-search-input");
         if (input) {
@@ -1191,22 +1225,6 @@
     });
 
     window.addEventListener("hashchange", renderCurrentRoute);
-  }
-
-  function openLightbox(src, caption) {
-    const lb = document.getElementById("lightbox");
-    const img = document.getElementById("lightbox-img");
-    const cap = document.getElementById("lightbox-caption");
-    if (!lb || !img || !src) return;
-    img.src = src;
-    img.alt = caption || "";
-    if (cap) cap.textContent = caption || "";
-    lb.hidden = false;
-  }
-
-  function closeLightbox() {
-    const lb = document.getElementById("lightbox");
-    if (lb && !lb.hidden) lb.hidden = true;
   }
 
   document.addEventListener("DOMContentLoaded", function () {

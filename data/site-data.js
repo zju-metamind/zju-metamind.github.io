@@ -98,8 +98,8 @@ window.LAB_DATA = {
         id: "world",
         code: "04",
         diagram: "assets/images/research-world.svg",
-        title: "世界模型与具身交互",
-        titleEn: "World Models & Embodied Interaction",
+        title: "世界模型与空间智能",
+        titleEn: "World Models & Spatial Intelligence",
         summary:
           "机器人推动物体时，物体的材质、摆放方式和接触条件都会影响运动结果。我们研究如何用视觉、空间和交互信息预测动作的后果。当预测与观测出现偏差时，我们探索让智能体选择下一次交互，收集有助于解释偏差的证据，再检验模型能否适应新的环境。",
         note: "团队在三维场景构建、空间理解和视频运动感知方面已有相关工作。",
@@ -113,8 +113,8 @@ window.LAB_DATA = {
         id: "ai4science",
         code: "05",
         diagram: "assets/images/research-ai4science.svg",
-        title: "人工智能与科学研究",
-        titleEn: "AI for Science (AI4Science)",
+        title: "AI+X",
+        titleEn: "AI+X · AI for Science",
         summary:
           "面向生命科学与地球科学中的基础科学问题，与浙江大学药学院、地球科学学院合作开展虚拟细胞建模、城市人口流动反演、地学时空智能体与海岸带数字孪生研究。",
         subtracks: [
@@ -156,7 +156,8 @@ window.LAB_DATA = {
         name: "朱强",
         nameEn: "Qiang Zhu",
         role: "课题组负责人（PI）｜浙江大学人工智能学院教授、博士生导师",
-        avatar: "",
+        brief: "多模态大模型、自进化人工智能与跨学科应用",
+        avatar: "assets/images/people/zhu-qiang.jpg",
         bio: "朱强现任浙江大学人工智能教育教学研究中心副主任。2007 年获加州大学圣塔芭芭拉分校博士学位，曾在该校、微软和三菱电气研究机构工作，并参与创办人工智能企业。他主要研究多模态大模型、自进化人工智能及其跨学科应用，近期关注智能体如何利用反馈持续改进，以及这些方法在地球科学、生物医药和教育等领域的应用。",
         projectsNote:
           "主持或参与的科研项目包括国家自然科学基金重大项目相关课题“时空智能的自主化服务”和科技创新 2030 重大项目相关课题“人机协同的学习社群建构与支持技术”。",
@@ -166,23 +167,10 @@ window.LAB_DATA = {
         ]
       },
       {
-        name: "刘洁",
-        nameEn: "Jie Liu",
-        role: "课题组联合负责人（Co-PI）｜AI4Science、虚拟细胞与智能体",
-        avatar: "",
-        bio: "刘洁于 2025 年获香港城市大学博士学位，博士期间研究医学影像分析模型在不同数据和场景下的泛化能力。近期研究涉及科学智能、虚拟细胞和多模态智能体，具体工作包括预测单细胞响应、校准医学视觉问答模型的置信度，以及评测开放式推理中的因果解释。",
-        links: [
-          { label: "Google Scholar", url: "https://scholar.google.com/citations?user=k05bkIEAAAAJ&hl=zh-CN" },
-          { label: "香港城市大学学术档案", url: "https://scholars.cityu.edu.hk/en/persons/jliu288/" },
-          { label: "D²R²", url: "https://arxiv.org/abs/2608.15288" },
-          { label: "CARE", url: "https://doi.org/10.1007/978-3-032-38059-3_7" },
-          { label: "WhatIfBench", url: "https://aclanthology.org/2026.findings-emnlp.807/" }
-        ]
-      },
-      {
         name: "孔鸣",
         nameEn: "Ming Kong",
-        role: "课题组联合负责人（Co-PI）｜浙江大学地球科学学院百人计划研究员、博士生导师",
+        role: "课题组联合负责人（Co-PI）｜浙江大学地球科学学院百人计划研究员、博导",
+        brief: "地学人工智能、时空智能体与三维场景理解",
         avatar: "",
         bio: "孔鸣主要研究遥感与地理信息系统、地学人工智能，关注多模态大模型和智能体如何理解地理空间、分析时空数据。他参与了城市尺度地理推理基准 UrbanGeoEval 的研究，并与合作者研究如何让智能体识别地学数据中的变量、坐标和维度，根据自然语言问题完成分析。他的研究也涉及视频中的运动理解和三维场景表示。",
         links: [
@@ -192,10 +180,104 @@ window.LAB_DATA = {
           { label: "时空智能体综述", url: "https://skxxxb.geores.com.cn/CN/abstract/article/2097-3012/81762" },
           { label: "MHBench", url: "https://doi.org/10.1609/aaai.v39i4.32463" }
         ]
+      },
+      {
+        name: "刘洁",
+        nameEn: "Jie Liu",
+        role: "课题组联合负责人（Co-PI）｜浙江大学人工智能学院百人计划研究员",
+        brief: "AI+X、虚拟细胞与多模态智能体",
+        avatar: "assets/images/people/liu-jie.jpg",
+        bio: "刘洁于 2025 年获香港城市大学博士学位，博士期间研究医学影像分析模型在不同数据和场景下的泛化能力。近期研究涉及科学智能、虚拟细胞和多模态智能体，具体工作包括预测单细胞响应、校准医学视觉问答模型的置信度，以及评测开放式推理中的因果解释。",
+        links: [
+          { label: "Google Scholar", url: "https://scholar.google.com/citations?user=k05bkIEAAAAJ&hl=zh-CN" },
+          { label: "香港城市大学学术档案", url: "https://scholars.cityu.edu.hk/en/persons/jliu288/" },
+          { label: "liujie.jay98@gmail.com", url: "mailto:liujie.jay98@gmail.com" },
+          { label: "D²R²", url: "https://arxiv.org/abs/2608.15288" },
+          { label: "CARE", url: "https://doi.org/10.1007/978-3-032-38059-3_7" }
+        ]
+      }
+    ],
+    staff: [
+      {
+        name: "沈超权",
+        role: "人工智能学院老师",
+        duty: "产学研与横向项目",
+        avatar: "assets/images/people/shen-chaoquan.jpg"
+      },
+      {
+        name: "张丁元",
+        role: "人工智能学院技术工程师",
+        duty: "系统研发与横向项目",
+        team: "橙队",
+        avatar: "assets/images/people/zhang-dingyuan.jpg"
+      },
+      {
+        name: "董梦莎",
+        role: "行政老师",
+        duty: "入学、中期答辩、毕业等教务",
+        email: "dongms@zju.edu.cn",
+        avatar: "assets/images/people/dong-mengsha.jpg"
+      },
+      {
+        name: "莫袁炎",
+        role: "科研助理",
+        duty: "科研辅助与行政财务",
+        email: "moyy@zju.edu.cn",
+        avatar: "assets/images/people/mo-yuanyan.jpg"
       }
     ],
     teamSummary:
-      "课题组汇集了人工智能与地球科学等学科的教师、科研人员和学生。根据 2026 年 10 月的团队介绍，组内有 30 名以上在读学生。",
+      "课题组汇集了人工智能、地球科学与生命科学等学科的教师、工程师、博硕士研究生及科研实习生，现有 30 余名在读与在研成员。",
+    phdStudents: [
+      { name: "秦皓", grade: "2023 级博士", team: "黄队", focus: "三维视觉 · 3D Gaussian 编辑", edu: "山东大学（本硕）", avatar: "assets/images/people/qin-hao.jpg" },
+      { name: "林特思", grade: "2023 级博士", team: "", focus: "AI+GIS · 三维场景重建", edu: "浙江大学（本科）", avatar: "" },
+      { name: "齐秋逸", grade: "2024 级博士", team: "蓝队", focus: "强化学习 · Agentic RAG", edu: "电子科技大学（本科）", avatar: "assets/images/people/qi-qiuyi.jpg" },
+      { name: "陈露元", grade: "2025 级博士", team: "绿队", focus: "AI+GIS · 多模态与三维理解", edu: "北京邮电大学（本科）/ 北京信息科技大学（硕士）", avatar: "assets/images/people/chen-luyuan.jpg" },
+      { name: "杜越天", grade: "2026 级博士", team: "红队", focus: "多模态置信度校准 · AI4Science", edu: "浙江大学（本硕）", avatar: "assets/images/people/du-yuetian.jpg" },
+      { name: "王宇城", grade: "2026 级博士", team: "红队", focus: "反事实推理 · 可信评测", edu: "西安电子科技大学（本科）", avatar: "assets/images/people/wang-yucheng.jpg" },
+      { name: "励镇泽", grade: "2026 级博士", team: "橙队", focus: "数据合成 · 智能体系统", edu: "浙江大学（本科）", avatar: "assets/images/people/li-zhenze.jpg" },
+      { name: "吴昊宸", grade: "2027 级博士（拟入学）", team: "红队", focus: "可信评测与智能体推理", edu: "北京大学（本科）", avatar: "assets/images/people/wu-haochen.jpg" },
+      { name: "仇科文", grade: "2027 级博士（拟入学）", team: "红队", focus: "智能体与多模态推理", edu: "南开大学（本科）", avatar: "assets/images/people/qiu-kewen.jpg" },
+      { name: "徐兴国", grade: "2027 级博士（拟入学）", team: "黄队", focus: "大模型与多模态智能体", edu: "辽宁工程技术大学（本科）/ 大连理工大学（硕士）", avatar: "assets/images/people/xu-xingguo.jpg" }
+    ],
+    masterStudents: [
+      { name: "王萌", grade: "2024 级硕士", team: "橙队", focus: "数据智能 · 三维编辑", edu: "中南大学（本科）", avatar: "" },
+      { name: "章军豪", grade: "2024 级硕士", team: "", focus: "MoE 训练优化 · 视觉推理", edu: "福建师范大学（本科）", avatar: "" },
+      { name: "张立冬", grade: "2025 级硕士", team: "绿队", focus: "AI+GIS · 多智能体协作", edu: "浙江大学（本科）", avatar: "assets/images/people/zhang-lidong.jpg" },
+      { name: "陶和", grade: "2025 级硕士", team: "绿队", focus: "AI+GIS · 三维空间理解", edu: "浙江大学（本科）", avatar: "assets/images/people/tao-he.jpg" },
+      { name: "范宁涵", grade: "2025 级硕士", team: "黄队", focus: "AI4Science · 虚拟细胞", edu: "厦门大学（本科）", avatar: "assets/images/people/fan-ninghan.jpg" },
+      { name: "包牧天", grade: "2025 级硕士", team: "蓝队", focus: "主动提问 · 地理空间推理", edu: "浙江大学（本科）", avatar: "assets/images/people/bao-mutian.jpg" },
+      { name: "张容语", grade: "2025 级硕士", team: "蓝队", focus: "对话主动澄清 · 多模态评测", edu: "山东大学（本科）", avatar: "assets/images/people/zhang-rongyu.jpg" },
+      { name: "孙宇恺", grade: "2026 级硕士", team: "蓝队", focus: "三维资产生成与编辑", edu: "浙江大学（本科）", avatar: "assets/images/people/sun-yukai.jpg" },
+      { name: "魏明玮", grade: "2026 级硕士", team: "绿队", focus: "智能体三维场景编辑", edu: "南京大学（本科）", avatar: "assets/images/people/wei-mingwei.jpg" },
+      { name: "刘淇", grade: "2026 级硕士", team: "蓝队", focus: "单细胞扰动预测 · AI4Science", edu: "大连理工大学（本科）", avatar: "assets/images/people/liu-qi.jpg" },
+      { name: "徐贺", grade: "2027 级硕士（拟入学）", team: "红队", focus: "对话智能体 · 主动提问", edu: "浙江大学（本科）", avatar: "assets/images/people/xu-he.jpg" },
+      { name: "梁灿", grade: "2027 级硕士（拟入学）", team: "红队", focus: "智能体与可信评测", edu: "中南大学（本科）", avatar: "assets/images/people/liang-can.jpg" },
+      { name: "陈海滨", grade: "2027 级硕士（拟入学）", team: "绿队", focus: "多智能体与时空智能", edu: "武汉大学（本科）", avatar: "assets/images/people/chen-haibin.jpg" },
+      { name: "徐凯哲", grade: "2027 级硕士（拟入学）", team: "橙队", focus: "数据智能与系统应用", edu: "吉林大学（本科）", avatar: "assets/images/people/xu-kaizhe.jpg" },
+      { name: "叶晨宇", grade: "2027 级硕士（拟入学）", team: "", focus: "智能体与多模态研究", edu: "浙江大学（本科）", avatar: "assets/images/people/ye-chenyu.jpg" }
+    ],
+    interns: [
+      { name: "王嘉木", grade: "科研实习生", team: "蓝队", focus: "智能体推理与强化学习", edu: "浙江大学（本科）/ 卡耐基梅隆大学（硕士）", avatar: "assets/images/people/wang-jiamu.jpg" },
+      { name: "吴灿浩", grade: "项目实习生", team: "橙队", focus: "工程系统与横向研发", edu: "杭州电子科技大学（本科）", avatar: "assets/images/people/wu-canhao.jpg" },
+      { name: "谢董毅", grade: "课题组成员", team: "绿队", focus: "多智能体与时空智能", edu: "", avatar: "" },
+      { name: "朱许诺", grade: "课题组成员", team: "红队", focus: "AI4Science · 虚拟细胞", edu: "", avatar: "" },
+      { name: "陈思远", grade: "课题组成员", team: "红队", focus: "多模态与可信评测", edu: "", avatar: "" },
+      { name: "朱晟睿", grade: "课题组成员", team: "蓝队", focus: "智能体与强化学习", edu: "", avatar: "" },
+      { name: "陈德继", grade: "课题组成员", team: "蓝队", focus: "智能体与强化学习", edu: "", avatar: "" },
+      { name: "徐浩博", grade: "课题组成员", team: "黄队", focus: "三维视觉与遥感重建", edu: "", avatar: "" },
+      { name: "刘天伊", grade: "课题组成员", team: "橙队", focus: "数据智能与工程应用", edu: "", avatar: "" },
+      { name: "全炳旭", grade: "课题组成员", team: "橙队", focus: "数据智能与工程应用", edu: "", avatar: "" }
+    ],
+    alumni: [
+      { name: "黄靖", degree: "2022 级博士", destination: "蚂蚁集团", team: "绿队" },
+      { name: "梁恬", degree: "2022 级博士", destination: "华为" },
+      { name: "曾宪周", degree: "2022 级硕士", destination: "蚂蚁集团" },
+      { name: "何文睿", degree: "2022 级硕士", destination: "重发置业管理公司" },
+      { name: "胡占斌", degree: "2022 级硕士", destination: "绰瑞私募量化研究" },
+      { name: "赵卓然", degree: "2023 级硕士", destination: "蚂蚁集团" },
+      { name: "陈啸", degree: "2023 级硕士", destination: "中国移动" }
+    ],
     students: [],
     campusPartners: [
       {
@@ -227,35 +309,30 @@ window.LAB_DATA = {
     ],
     industryPartners: [
       {
-        name: "蚂蚁财保",
-        logo: "assets/logos/antgroup.svg",
-        description:
-          "蚂蚁集团的数字金融服务涵盖理财、保险等场景。用户咨询往往涉及产品条件和适用范围，这类问题适合研究智能体如何澄清需求、核对条款并解释判断依据。",
-        links: [{ label: "蚂蚁集团", url: "https://www.antgroup.com/" }]
-      },
-      {
-        name: "蚂蚁灵光",
-        logo: "assets/logos/lingguang.jpg",
-        description:
-          "灵光是蚂蚁集团推出的个人智能助理应用，面向复杂任务规划与持续跟进。用户常常只用一句话描述目标，智能体需要判断还缺哪些信息、何时向用户确认，以及怎样把需求转化为可执行的步骤。",
-        links: [{ label: "蚂蚁灵光", url: "https://www.lingguang.com/" }]
+        name: "蚂蚁集团",
+        logo: "assets/logos/antgroup-lockup.svg",
+        url: "https://www.antgroup.com/"
       },
       {
         name: "华为",
-        logo: "assets/logos/huawei.svg",
-        description:
-          "华为的研究与业务涵盖信息通信技术、计算和人工智能。课题组面向华为的交流主题包括智能体自我改进、数据合成与评测，以及世界模型和科学智能的应用。",
-        links: [{ label: "华为", url: "https://www.huawei.com/cn/" }]
+        logo: "assets/logos/huawei-lockup.svg",
+        url: "https://www.huawei.com/cn/"
       },
       {
-        name: "阿里巴巴千问（Qwen）",
-        logo: "assets/logos/qwen.svg",
-        description:
-          "千问团队开展语言与多模态基础模型研究，开放系列模型和工具。相关研究问题包括模型能否识别视觉证据不足，以及能否根据自身把握调整推理投入。",
-        links: [
-          { label: "千问", url: "https://qwen.ai/" },
-          { label: "开源项目", url: "https://github.com/QwenLM" }
-        ]
+        name: "阿里巴巴千问",
+        logo: "assets/logos/qwen-lockup.svg",
+        url: "https://qwen.ai/"
+      },
+      {
+        name: "百度",
+        logo: "assets/logos/baidu-lockup.svg",
+        url: "https://www.baidu.com/"
+      },
+      {
+        name: "OPPO",
+        logo: "assets/logos/oppo.svg",
+        url: "https://www.oppo.com/",
+        wordmarkOnly: true
       }
     ],
     jointHighlights: {
@@ -1429,10 +1506,62 @@ window.LAB_DATA = {
     }
   ],
 
-  // 7. 联系与招聘
+  // 7. 联系与招生招聘
   join: {
     intro:
-      "浙江大学 MetaMind 课题组由人工智能学院朱强教授牵头，欢迎对智能体、递归自我改进、数据与评测、世界模型及 AI for Science 方向有研究志趣的同学与科研人员来信联系。",
+      "浙江大学 MetaMind 课题组由人工智能学院朱强教授牵头，常年招收博士研究生、硕士研究生、博士后研究员、科研助理及本科科研实习生，欢迎对智能体、递归自我改进、数据与评测、世界模型与空间智能及 AI+X 有志趣的同学与学者来信联系。",
+    admissions: [
+      {
+        badge: "Ph.D. Admissions",
+        title: "博士研究生招生",
+        tracks: "直接攻博 · 硕博连读 · 普通招考（申请-考核制）",
+        description:
+          "欢迎计算机、人工智能、软件工程、数学、遥感/地学、生物医药等相关背景，具备扎实代码能力与科研自驱力的同学申请。建议提前邮件联系意向导师并附简历与代表作。",
+        links: [
+          { label: "浙江大学研究生招生网（博士报名）", url: "http://yz.zju.edu.cn", primary: true },
+          { label: "邮件联系朱强教授", url: "mailto:zhuq@zju.edu.cn" }
+        ]
+      },
+      {
+        badge: "Master Admissions",
+        title: "硕士研究生招生",
+        tracks: "暑期夏令营 · 推免预报名 · 全国硕士统考",
+        description:
+          "欢迎对智能体、强化学习、多模态大模型、世界模型及 AI4Science 方向有浓厚兴趣的同学报考浙江大学人工智能学院及地球科学学院相关专业。",
+        links: [
+          { label: "浙江大学研究生招生网（硕士报名）", url: "http://yz.zju.edu.cn", primary: true },
+          { label: "查看研究方向", url: "#research" }
+        ]
+      },
+      {
+        badge: "Postdoc · 常年招聘",
+        title: "博士后研究员招聘",
+        tracks: "智能体与 RSI · 数据与评测 · 世界模型与空间智能 · AI+X",
+        description:
+          "依托浙江大学人工智能学院及跨学科合作平台，提供具有竞争力的薪酬待遇、充足算力支持及与蚂蚁、阿里、华为等一线团队的深度产学研交流机会。",
+        links: [
+          { label: "浙江大学博士后招聘与管理网", url: "https://hr.zju.edu.cn/bsh/", primary: true },
+          { label: "浙江大学人才工作办专栏", url: "https://talent.zju.edu.cn/" }
+        ]
+      },
+      {
+        badge: "RA & Interns",
+        title: "科研助理与本科科研实习",
+        tracks: "科研助理（在招 1 人）· 本科生科研训练与暑期实习",
+        description:
+          "2026 年 10 月 26 日发布浙江大学人工智能学院朱强教授课题组科研助理招聘公告（1 人）；同时长期欢迎优秀本科生进组开展科研实习与毕业设计。",
+        links: [
+          {
+            label: "查看科研助理官方招聘公告",
+            url: "https://ehr.zju.edu.cn/vuejs/recruitment/position-detail.htm?id=N1880101077086373063",
+            primary: true
+          },
+          { label: "实习邮件投递", url: "mailto:zhuq@zju.edu.cn" }
+        ]
+      }
+    ],
+    applyTip:
+      "邮件申请建议标题格式：[申请类别-姓名-学校与专业-预计入学/到岗年份]（例如：[2028直博申请-张三-浙江大学计算机]），并附个人简历（PDF）、成绩单及代表性论文或 GitHub 链接。",
     recruitNotice: {
       date: "2026 年 10 月 26 日",
       title: "浙江大学人工智能学院朱强教授课题组科研助理招聘公告",
@@ -1441,9 +1570,11 @@ window.LAB_DATA = {
     },
     contacts: [
       { label: "办公地点", value: "浙江大学玉泉校区曹光彪主楼 545 室" },
-      { label: "朱强教授邮箱", value: "zhuq@zju.edu.cn", href: "mailto:zhuq@zju.edu.cn" },
+      { label: "朱强教授（PI）", value: "zhuq@zju.edu.cn", href: "mailto:zhuq@zju.edu.cn" },
+      { label: "孔鸣研究员（Co-PI）", value: "zjukongming@zju.edu.cn", href: "mailto:zjukongming@zju.edu.cn" },
+      { label: "刘洁研究员（Co-PI）", value: "liujie.jay98@gmail.com", href: "mailto:liujie.jay98@gmail.com" },
+      { label: "行政联系（董梦莎）", value: "dongms@zju.edu.cn", href: "mailto:dongms@zju.edu.cn" },
       { label: "朱强教授主页", value: "https://person.zju.edu.cn/zhuq", href: "https://person.zju.edu.cn/zhuq" },
-      { label: "孔鸣研究员邮箱", value: "zjukongming@zju.edu.cn", href: "mailto:zjukongming@zju.edu.cn" },
       { label: "GitHub 组织", value: "https://github.com/zju-metamind", href: "https://github.com/zju-metamind" }
     ]
   }
